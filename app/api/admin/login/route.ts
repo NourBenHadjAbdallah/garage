@@ -14,8 +14,13 @@ export async function POST(request: NextRequest) {
 
   const { username, password } = body
 
-  const expectedUsername = process.env.ADMIN_USERNAME || 'admin'
-  const expectedPassword = process.env.ADMIN_PASSWORD || 'admin123'
+  const expectedUsername = process.env.ADMIN_USERNAME
+  const expectedPassword = process.env.ADMIN_PASSWORD
+
+  if (!expectedUsername || !expectedPassword) {
+    console.error('Admin login is disabled: ADMIN_USERNAME and ADMIN_PASSWORD must be set.')
+    return NextResponse.json({ error: 'Admin login is not configured.' }, { status: 503 })
+  }
 
   if (!username || !password) {
     return NextResponse.json({ error: 'Username and password required.' }, { status: 400 })
