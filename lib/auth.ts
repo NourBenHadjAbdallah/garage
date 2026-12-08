@@ -8,7 +8,10 @@ export const ADMIN_REFRESH_COOKIE = 'admin_refresh'
 const encoder = new TextEncoder()
 
 function getSecretKey() {
-  const secret = process.env.ADMIN_SESSION_SECRET || 'fallback-dev-secret-change-in-production-32chars'
+  const secret = process.env.ADMIN_SESSION_SECRET
+  if (!secret || secret.length < 32) {
+    throw new Error('ADMIN_SESSION_SECRET must be set to a random string of at least 32 characters.')
+  }
   return encoder.encode(secret)
 }
 
